@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>ScamSense: Spot the Scam</title>
+  <meta name="description" content="A free daily game that trains you to spot scam texts, emails, DMs and calls. 10 messages a day: scam or legit?" />
+  <meta property="og:title" content="ScamSense: can you spot the scam?" />
+  <meta property="og:description" content="10 real-looking messages a day. Scam or legit? Learn the red flags in 2 minutes." />
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🛡️</text></svg>" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="topbar">
+    <button class="brand" data-nav="home" aria-label="ScamSense home"><span aria-hidden="true">🛡️</span> ScamSense</button>
+    <nav class="tabs" aria-label="Sections">
+      <button data-nav="home">Play</button>
+      <button data-nav="checker" class="ai-only" hidden>Check a message</button>
+      <button data-nav="about">About</button>
+    </nav>
+  </header>
+
+  <main id="app">
+    <!-- Home -->
+    <section id="view-home" class="view">
+      <div class="hero">
+        <h1>Can you spot the scam?</h1>
+        <p class="lede">Scams cost people billions every year, and they're getting harder to spot. Each round shows you real-looking texts, emails, DMs and calls. Decide: <strong>scam</strong> or <strong>legit</strong>. Then see the red flags you missed.</p>
+      </div>
+      <div class="modes">
+        <button class="mode primary" data-mode="daily">
+          <span class="mode-title">Daily 10</span>
+          <span class="mode-sub" id="daily-sub">Same 10 messages for everyone today. Share your score.</span>
+        </button>
+        <button class="mode" data-mode="practice">
+          <span class="mode-title">Practice</span>
+          <span class="mode-sub">The whole deck, shuffled. No pressure.</span>
+        </button>
+        <button class="mode ai-only" data-mode="ai" hidden>
+          <span class="mode-title">Endless AI mode <span class="pill">Claude</span></span>
+          <span class="mode-sub">Fresh scenarios written by AI. They never repeat.</span>
+        </button>
+      </div>
+      <dl class="stats" id="stats"></dl>
+    </section>
+
+    <!-- Game -->
+    <section id="view-game" class="view" hidden>
+      <div class="progress">
+        <span id="progress-label"></span>
+        <span id="score-label"></span>
+      </div>
+      <div class="progress-bar"><div id="progress-fill"></div></div>
+      <article id="card" class="card" aria-live="polite"></article>
+      <div class="choices" id="choices">
+        <button class="choice scam" data-answer="scam">🚩 Scam</button>
+        <button class="choice legit" data-answer="legit">✅ Legit</button>
+      </div>
+      <div id="reveal" class="reveal" hidden></div>
+    </section>
+
+    <!-- Results -->
+    <section id="view-results" class="view" hidden>
+      <div class="results">
+        <p class="eyebrow" id="results-mode"></p>
+        <h2 id="results-score"></h2>
+        <p id="results-rank" class="rank"></p>
+        <div id="results-grid" class="grid" aria-label="Your answers"></div>
+        <div class="row">
+          <button class="btn primary" id="share-btn">Share result</button>
+          <button class="btn" data-nav="home">Back to menu</button>
+        </div>
+        <p class="small" id="share-status" role="status"></p>
+        <h3>Red flags to remember</h3>
+        <ul id="results-lessons" class="lessons"></ul>
+      </div>
+    </section>
+
+    <!-- Checker -->
+    <section id="view-checker" class="view" hidden>
+      <h2>Got a suspicious message?</h2>
+      <p class="lede">Paste it below. AI will point out the red flags and tell you what to do. Don't paste passwords, full card numbers or codes.</p>
+      <textarea id="checker-input" rows="8" maxlength="4000" placeholder="e.g. 'Your account has been locked. Verify now at ...'"></textarea>
+      <div class="row">
+        <button class="btn primary" id="checker-btn">Check it</button>
+        <span class="small" id="checker-count">0 / 4000</span>
+      </div>
+      <div id="checker-result" class="checker-result" hidden></div>
+      <p class="small muted">This is a learning aid, not a guarantee. When in doubt, contact the organization using a number or website you find yourself.</p>
+    </section>
+
+    <!-- About -->
+    <section id="view-about" class="view" hidden>
+      <h2>About ScamSense</h2>
+      <p>ScamSense is a free, open-source game for building scam instincts. It's quick enough to play with a parent, grandparent or teenager, who are often the people scammers target first.</p>
+      <h3>The five habits behind every round</h3>
+      <ol class="habits">
+        <li><strong>Pressure is a red flag.</strong> Deadlines, threats and "don't tell anyone" exist to stop you thinking.</li>
+        <li><strong>Check the sender and the link.</strong> Lookalike domains and free email accounts give scams away.</li>
+        <li><strong>Strange payment means scam.</strong> Gift cards, crypto, wire transfers and "send back the extra".</li>
+        <li><strong>Never share codes.</strong> A one-time code you're asked to read out is someone logging in as you.</li>
+        <li><strong>Go around the message.</strong> Open the app, or call the number you already know.</li>
+      </ol>
+      <p class="small muted">All brands, people, numbers and links in the game are fictional. Open source on GitHub.</p>
+    </section>
+  </main>
+
+  <footer class="foot small muted">Made to make the internet a little safer · <a href="https://github.com/dumpala-k/scamsense">Source on GitHub</a></footer>
+
+  <script type="module" src="app.js"></script>
+</body>
+</html>
