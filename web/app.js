@@ -80,15 +80,41 @@ async function api(path, body) {
   if (!res.ok) throw new Error(data?.error || `Request failed (${res.status})`);
   return data;
 }
-async function detectAI() {
+async function pingHealth(timeoutMs) {
   try {
     const ctrl = new AbortController();
-    setTimeout(() => ctrl.abort(), 3000);
+    const timer = setTimeout(() => ctrl.abort(), timeoutMs);
     const res = await fetch(API_BASE + "/api/health", { signal: ctrl.signal });
-    const data = await res.json();
-    aiAvailable = !!data.ok;
-  } catch { aiAvailable = false; }
-  document.querySelectorAll(".ai-only").forEach((el) => (el.hidden = !aiAvailable));
+    clearTimeout(timer);
+    return !!(await res.json()).ok;
+  } catch { return false; }
+}
+
+function setAIStatus(state) {
+  // state: "on" | "waking" | "off"
+  aiAvailable = state === "on";
+  document.querySelectorAll(".ai-only").forEach((el) => {
+    el.hidden = state === "off";
+    if (el.tagName === "BUTTON") el.disabled = state === "waking";
+  });
+  const sub = document.querySelector('[data-mode="ai"] .mode-sub');
+  if (sub) sub.textContent = state === "waking"
+    ? "AI is waking up… this can take up to a minute."
+    : "Fresh scenarios written by AI. They never repeat.";
+}
+
+async function detectAI() {
+  if (await pingHealth(3000)) return setAIStatus("on");
+  // Same-origin with no server (e.g. GitHub Pages without a backend): stay offline.
+  if (!API_BASE) return setAIStatus("off");
+  // A hosted free-tier server may be asleep: show "waking up" and keep trying for ~90s.
+  setAIStatus("waking");
+  const deadline = Date.now() + 90000;
+  while (Date.now() < deadline) {
+    if (await pingHealth(15000)) return setAIStatus("on");
+    await new Promise((r) => setTimeout(r, 3000));
+  }
+  setAIStatus("off");
 }
 
 // ---------- navigation ----------
